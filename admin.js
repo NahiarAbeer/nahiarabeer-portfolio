@@ -1,5 +1,6 @@
 const db = supabase.createClient(DB_URL, DB_KEY);
 const main = document.getElementById("main"), toastBox = document.getElementById("toast"), outBtn = document.getElementById("out");
+const LIVE_ADMIN = "https://nahiarabeer.github.io/nahiarabeer-portfolio/admin.html";
 let data, stamp, busy = false, moved = false;
 const copy = x => JSON.parse(JSON.stringify(x));
 
@@ -290,6 +291,8 @@ const signIn = async () => {
 };
 outBtn.onclick = async () => { await db.auth.signOut({ scope: "local" }); start(); };
 async function start() {
+  // Google can only send you back to a web address, not to a file on a computer
+  if (location.protocol === "file:") return gate("You opened this page from a folder on your computer. Sign in only works on the live site.", "Open the live edit page", () => location.href = LIVE_ADMIN);
   const { data: s } = await db.auth.getSession();
   outBtn.hidden = !s.session;
   if (!s.session) return gate("Sign in to change your projects, skills, updates and photo.", "Sign in with Google", signIn);

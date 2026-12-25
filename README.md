@@ -41,3 +41,4 @@ where id = 1;
 - Put content on the page as text (`textContent`), never `innerHTML`.
 - The database is shared with the class routine site (`ct-routine`). Touch only the `portfolio*` tables and the `portfolio` bucket.
 - Never disable Row Level Security, and never put a secret or service_role key in any file.
+- After changing `style.css` or any `.js` file, raise the number in `?v=2` in both `index.html` and `admin.html`. Otherwise browsers may mix old and new files.
